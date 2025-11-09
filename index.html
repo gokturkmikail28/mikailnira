@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sevgimize Özel 💖</title>
+<style>
+    /* Arka plan siyah */
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background-color: #000;
+        color: #ff66b3;
+        text-align: center;
+        padding: 50px 20px;
+        cursor: pointer;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+    }
+
+    h1 {
+        color: #ff3399;
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 20px;
+        margin-top: 0;
+        margin-bottom: 30px;
+    }
+
+    img {
+        max-width: 80%;
+        border-radius: 15px;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        display: block;
+        margin: 0 auto;
+        box-shadow: 0 0 15px #ff66b3aa;
+    }
+
+    img.show {
+        opacity: 1;
+    }
+
+    /* Kalp stil ve animasyon */
+    .heart {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        background-color: #ff3399;
+        transform: rotate(45deg);
+        animation: floatUp 4s linear infinite;
+        opacity: 0.8;
+        border-radius: 4px 4px 0 0;
+    }
+
+    .heart:before,
+    .heart:after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff3399;
+        border-radius: 50%;
+    }
+
+    .heart:before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart:after {
+        left: 10px;
+        top: 0;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(45deg);
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(-150px) rotate(45deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body onclick="showPhoto()">
+
+    <h1>💖 Seni Seviyorum 💖</h1>
+    <p>Buraya tıkla, özel fotoğraflarımızı göreceksin!</p>
+
+    <img id="photo" src="" alt="Sevgimizden Fotoğraf" />
+
+    <script>
+        const photos = [
+            'foto1.jpg',
+            'foto2.jpg',
+            'foto3.jpg',
+            'foto4.jpg',
+            'foto5.jpg',
+            'foto6.jpg'
+        ];
+        let current = 0;
+
+        function showPhoto() {
+            const img = document.getElementById('photo');
+            img.classList.remove('show');
+
+            setTimeout(() => {
+                img.src = photos[current];
+                img.classList.add('show');
+            }, 100);
+
+            current++;
+            if (current >= photos.length) {
+                current = 0;
+            }
+        }
+
+        // Kalpleri oluşturup sağ-sol animasyon ekleyelim
+        function createHeart(leftPos, delay) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = leftPos + 'px';
+            heart.style.bottom = '-30px';
+            heart.style.animationDelay = delay + 's';
+            document.body.appendChild(heart);
+
+            // Animasyon bittiğinde kalbi yeniden başlat
+            heart.addEventListener('animationiteration', () => {
+                heart.style.left = leftPos + Math.random() * 20 - 10 + 'px'; // hafif yatay oynama
+            });
+        }
+
+        // Sağ ve sol tarafta kalpler yarat
+        for (let i = 0; i < 8; i++) {
+            // Sol tarafta
+            createHeart(10 + Math.random() * 30, i * 0.5);
+            // Sağ tarafta
+            createHeart(window.innerWidth - 40 + Math.random() * 30, i * 0.5 + 0.3);
+        }
+    </script>
+
+</body>
+</html>
